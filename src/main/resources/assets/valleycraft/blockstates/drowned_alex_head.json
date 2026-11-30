@@ -1,0 +1,19 @@
+{
+  "variants": {
+    "facing=east": {
+      "model": "valleycraft:block/head_drowned_alex",
+      "y": 270
+    },
+    "facing=north": {
+      "model": "valleycraft:block/head_drowned_alex",
+      "y": 180
+    },
+    "facing=south": {
+      "model": "valleycraft:block/head_drowned_alex"
+    },
+    "facing=west": {
+      "model": "valleycraft:block/head_drowned_alex",
+      "y": 90
+    }
+  }
+}

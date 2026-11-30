@@ -51,6 +51,7 @@ public enum ModBlocks implements IdProvider, ItemLike {
     dripstone_rock_pile(ModelType.customBlock, RockPileBlock::new, RockPileBlock::defaultProps, item()),
     endstone_rock_pile(ModelType.customBlock, RockPileBlock::new, RockPileBlock::defaultProps, item()),
     netherrack_rock_pile(ModelType.customBlock, RockPileBlock::new, RockPileBlock::defaultProps, item()),
+    urn(ModelType.bothCustom, UrnBlock::new, UrnBlock::defaultProps, item()),
     applewood_planks(ModelType.manual, Block::new, () -> copy(Blocks.OAK_PLANKS), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
     applewood_log(ModelType.manual, RotatedPillarBlock::new, () -> copy(Blocks.OAK_LOG), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
     applewood_wood(ModelType.manual, RotatedPillarBlock::new, () -> copy(Blocks.OAK_WOOD), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
