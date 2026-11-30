@@ -1,10 +1,10 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"particle": "wilder_horizons:block/ground_portal",
-		"log_top": "wilder_horizons:block/ground_portal",
+		"particle": "valleycraft:block/ground_portal",
+		"log_top": "valleycraft:block/ground_portal",
 		"log": "block/oak_log",
-		"stripped_log": "wilder_horizons:block/ground_portal_inside"
+		"stripped_log": "valleycraft:block/ground_portal_inside"
 	},
 	"elements": [
 		{

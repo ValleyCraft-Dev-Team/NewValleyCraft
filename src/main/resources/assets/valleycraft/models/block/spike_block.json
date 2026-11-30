@@ -1,8 +1,8 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"1": "wilder_horizons:block/spike_block",
-		"particle": "wilder_horizons:block/spike_block"
+		"1": "valleycraft:block/spike_block",
+		"particle": "valleycraft:block/spike_block"
 	},
 	"elements": [
 		{

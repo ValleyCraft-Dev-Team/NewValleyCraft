@@ -1,5 +1,5 @@
 {
-  "parent": "wilder_horizons:block/hollow_log",
+  "parent": "valleycraft:block/hollow_log",
   "textures": {
     "log_top": "minecraft:block/oak_log_top",
     "log": "minecraft:block/oak_log",

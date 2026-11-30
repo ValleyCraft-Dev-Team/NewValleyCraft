@@ -2,8 +2,8 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [64, 64],
 	"textures": {
-		"0": "wilder_horizons:entity/zombies/efe_drowned",
-		"particle": "wilder_horizons:entity/zombies/efe_drowned"
+		"0": "valleycraft:entity/zombies/efe_drowned",
+		"particle": "valleycraft:entity/zombies/efe_drowned"
 	},
 	"elements": [
 		{
