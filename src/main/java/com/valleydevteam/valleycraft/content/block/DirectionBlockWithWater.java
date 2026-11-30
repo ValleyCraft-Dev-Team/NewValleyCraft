@@ -23,7 +23,7 @@ import net.minecraft.world.level.material.Fluids;
  * <p>
  * DON'T COPY THIS CLASS! Just extend it.
  */
-public class DirectionBlockWithWater extends DirectionBlock implements SimpleWaterloggedBlock {
+public class DirectionBlockWithWater extends DirectionBlock {
 
     protected static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 

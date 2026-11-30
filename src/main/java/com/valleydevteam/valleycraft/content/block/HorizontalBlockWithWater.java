@@ -23,7 +23,7 @@ import net.minecraft.world.level.material.Fluids;
  * <p>
  * DON'T COPY THIS CLASS! Just extend it.
  */
-public class HorizontalBlockWithWater extends HorizontalBlock implements SimpleWaterloggedBlock {
+public class HorizontalBlockWithWater extends HorizontalBlock {
 
     protected static final BooleanProperty WATERLOGGED = BlockStateProperties.WATERLOGGED;
 
