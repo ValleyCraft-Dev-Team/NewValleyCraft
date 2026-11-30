@@ -1,5 +1,5 @@
 {
-  "parent": "wilder_horizons:block/hollow_log_horizontal",
+  "parent": "valleycraft:block/hollow_log_horizontal",
   "textures": {
     "log_top": "minecraft:block/birch_log_top",
     "log": "minecraft:block/birch_log",

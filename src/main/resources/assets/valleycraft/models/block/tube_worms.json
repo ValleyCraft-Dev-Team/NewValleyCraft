@@ -2,9 +2,9 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"1": "wilder_horizons:block/tubeworms",
-		"particle": "wilder_horizons:block/tubeworm_shell",
-		"all": "wilder_horizons:block/tubeworm_shell"
+		"1": "valleycraft:block/tubeworms",
+		"particle": "valleycraft:block/tubeworm_shell",
+		"all": "valleycraft:block/tubeworm_shell"
 	},
 	"elements": [
 		{

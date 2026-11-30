@@ -2,11 +2,11 @@
 	"credit": "Made with Blockbench",
 	"parent": "block/block",
 	"textures": {
-		"3": "wilder_horizons:block/barrel_inside",
-		"4": "wilder_horizons:block/barrel_bottom_interior_daub",
-		"bottom": "wilder_horizons:block/barrel_bottom_counter",
+		"3": "valleycraft:block/barrel_inside",
+		"4": "valleycraft:block/barrel_bottom_interior_daub",
+		"bottom": "valleycraft:block/barrel_bottom_counter",
 		"side": "minecraft:block/barrel_side",
-		"particle": "wilder_horizons:block/barrel_bottom_interior_daub"
+		"particle": "valleycraft:block/barrel_bottom_interior_daub"
 	},
 	"elements": [
 		{

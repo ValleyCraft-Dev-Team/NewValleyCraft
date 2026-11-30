@@ -1,9 +1,9 @@
 {
 	"credit": "Made with Blockbench",
 	"textures": {
-		"0": "wilder_horizons:painting_blocks/steve",
-		"1": "wilder_horizons:painting_blocks/steve_back",
-		"particle": "wilder_horizons:painting_blocks/steve"
+		"0": "valleycraft:painting_blocks/steve",
+		"1": "valleycraft:painting_blocks/steve_back",
+		"particle": "valleycraft:painting_blocks/steve"
 	},
 	"elements": [
 		{

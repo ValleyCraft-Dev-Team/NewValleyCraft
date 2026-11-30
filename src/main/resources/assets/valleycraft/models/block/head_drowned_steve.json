@@ -2,8 +2,8 @@
 	"credit": "Made with Blockbench",
 	"texture_size": [64, 64],
 	"textures": {
-		"0": "wilder_horizons:entity/zombies/drowned_head",
-		"particle": "wilder_horizons:entity/zombies/drowned_head"
+		"0": "valleycraft:entity/zombies/drowned_head",
+		"particle": "valleycraft:entity/zombies/drowned_head"
 	},
 	"elements": [
 		{
