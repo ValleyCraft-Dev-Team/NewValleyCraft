@@ -5,10 +5,13 @@ import com.valleydevteam.valleycraft.content.item.RopeItem;
 import com.valleydevteam.valleycraft.util.IdProvider;
 import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
+import net.minecraft.world.item.BlockItem;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.PlaceOnWaterBlockItem;
 import net.minecraft.world.item.component.Consumables;
 import net.minecraft.world.level.ItemLike;
+import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredItem;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -102,7 +105,7 @@ public enum ModItems implements IdProvider, ItemLike {
     kelp_salad(() -> food(4, 0.5f)),
     milk(() -> food(4, 0.5f)),
     milk_chocolate(() -> food(4, 0.5f)),
-    miners_lettuce(() -> food(4, 0.5f)),
+    miners_lettuce(p -> new BlockItem(ModBlocks.miners_lettuce.get(), p), () -> food(4, 0.5f).compostable(ContextIntProviders.COMPOSTABLE_LOW)),
     monster_stew(() -> food(4, 0.5f)),
     mushroom_fried_rice(() -> food(4, 0.5f)),
     omelette(() -> food(4, 0.5f)),
@@ -150,6 +153,7 @@ public enum ModItems implements IdProvider, ItemLike {
 
     // Items
     abysswatcher,
+    algae(p -> new PlaceOnWaterBlockItem(ModBlocks.algae.get(), p), () -> props().compostable(ContextIntProviders.COMPOSTABLE_MEDIUM)),
     agitator,
     amethistle,
     amethyst_talisman,
@@ -182,7 +186,7 @@ public enum ModItems implements IdProvider, ItemLike {
     calibrated_clock_components,
     calibrated_compass_needle,
     cattails,
-    cave_root,
+    cave_root(false, p -> new BlockItem(ModBlocks.cave_root.get(), p), () -> props().compostable(ContextIntProviders.COMPOSTABLE_LOW)),
     chainmail_segment,
     champions_cloak,
     champions_hood,
@@ -228,7 +232,7 @@ public enum ModItems implements IdProvider, ItemLike {
     fiber,
     fiber_skirt,
     fiber_top,
-    fire_pepper_seeds,
+    fire_pepper_seeds(p -> new BlockItem(ModBlocks.fire_pepper.get(), p), () -> props().compostable(ContextIntProviders.COMPOSTABLE_LOW)),
     fishing_hook,
     fishing_wheel,
     flaming_cauldron,
@@ -286,7 +290,7 @@ public enum ModItems implements IdProvider, ItemLike {
     resonating_dust,
     ribcage,
     ribcage_withered,
-    rice_seeds,
+    rice_seeds(p -> new BlockItem(ModBlocks.rice.get(), p), () -> props().compostable(ContextIntProviders.COMPOSTABLE_LOW)),
     rope_bundle(false, RopeItem::new, item()),
     rough_diamond,
     rough_emerald,

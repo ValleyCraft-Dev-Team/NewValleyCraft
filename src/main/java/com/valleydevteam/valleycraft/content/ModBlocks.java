@@ -27,61 +27,64 @@ import java.util.function.Supplier;
 import static com.valleydevteam.valleycraft.content.MoreBlocks.*;
 
 public enum ModBlocks implements IdProvider, ItemLike {
-    small_acacia_sapling(ModelType.customBlock, p -> new SmallSaplingBlock(() -> Blocks.ACACIA_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
-    small_birch_sapling(ModelType.customBlock, p -> new SmallSaplingBlock(() -> Blocks.BIRCH_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
-    small_oak_sapling(ModelType.customBlock, p -> new SmallSaplingBlock(() -> Blocks.OAK_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
-    small_dark_oak_sapling(ModelType.customBlock, p -> new SmallSaplingBlock(() -> Blocks.DARK_OAK_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
-    small_spruce_sapling(ModelType.customBlock, p -> new SmallSaplingBlock(() -> Blocks.SPRUCE_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
-    brown_mushroom_grow_lamp(ModelType.bothCustom, BigMushroomBlock::new, () -> BigMushroomBlock.defaultProps().lightLevel(s -> 14).mapColor(MapColor.DIRT), item()),
-    ancient_camera(ModelType.bothCustom, CameraDisplayedBlock::new, CameraDisplayedBlock::defaultProps, item()),
-    candle_bottle(ModelType.bothCustom, CandleBottleBlock::new, CandleBottleBlock::defaultProps, item()),
-    clam(ModelType.customBlock, ClamBlock::new, ClamBlock::defaultProps, item()),
-    rope_horizontal(ModelType.bothCustom, RopeHorizontalBlock::new, AbstractRopeBlock::defaultProps),
-    rope_vertical(ModelType.bothCustom, RopeVerticalBlock::new, AbstractRopeBlock::defaultProps),
-    dead_lantern(ModelType.dataGen, LanternBlock::new, DefaultBlockProps::lantern, item()),
-    glowberry_lantern(ModelType.dataGen, LanternBlock::new, () -> DefaultBlockProps.lantern().lightLevel(s -> 15), item()),
-    glowsquid_ink_lantern(ModelType.dataGen, LanternBlock::new, () -> DefaultBlockProps.lantern().lightLevel(s -> 15), item()),
-    blue_anemone(ModelType.cross, AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.COLOR_BLUE), item()),
-    green_anemone(ModelType.cross, AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.COLOR_LIGHT_GREEN), item()),
-    red_anemone(ModelType.cross, AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.NETHER), item()),
-    pink_anemone(ModelType.cross, AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.COLOR_PINK), item()),
-    yellow_anemone(ModelType.cross, AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.GOLD), item()),
-    cobblestone_rock_pile(ModelType.customBlock, RockPileBlock::new, RockPileBlock::defaultProps, item()),
-    deepslate_rock_pile(ModelType.customBlock, RockPileBlock::new, RockPileBlock::defaultProps, item()),
-    dripstone_rock_pile(ModelType.customBlock, RockPileBlock::new, RockPileBlock::defaultProps, item()),
-    endstone_rock_pile(ModelType.customBlock, RockPileBlock::new, RockPileBlock::defaultProps, item()),
-    netherrack_rock_pile(ModelType.customBlock, RockPileBlock::new, RockPileBlock::defaultProps, item()),
-    urn(ModelType.bothCustom, UrnBlock::new, UrnBlock::defaultProps, item()),
-    applewood_planks(ModelType.manual, Block::new, () -> copy(Blocks.OAK_PLANKS), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
-    applewood_log(ModelType.manual, RotatedPillarBlock::new, () -> copy(Blocks.OAK_LOG), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
-    applewood_wood(ModelType.manual, RotatedPillarBlock::new, () -> copy(Blocks.OAK_WOOD), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
-    applewood_slab(ModelType.manual, SlabBlock::new, () -> slab(applewood_planks.get()), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)),
-    applewood_stairs(ModelType.manual, stair(applewood_planks), () -> stairProps(applewood_planks.get()), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
-    stripped_applewood_log(ModelType.manual, RotatedPillarBlock::new, () -> copy(Blocks.STRIPPED_OAK_LOG), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
-    stripped_applewood_wood(ModelType.manual, RotatedPillarBlock::new, () -> copy(Blocks.STRIPPED_OAK_WOOD), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
-    applewood_button(ModelType.manual, p -> new ButtonBlock(ModBlockSetTypes.APPLEWOOD, 30, p), () -> copy(Blocks.OAK_BUTTON), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)),
-    applewood_fence(ModelType.manual, FenceBlock::new, () -> copy(Blocks.OAK_FENCE), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
-    applewood_fence_gate(ModelType.manual, p -> new FenceGateBlock(ModWoodTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_FENCE_GATE), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
-    applewood_door(ModelType.manual, p -> new DoorBlock(ModBlockSetTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_DOOR), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)),
-    applewood_trapdoor(ModelType.manual, p -> new TrapDoorBlock(ModBlockSetTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_TRAPDOOR), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
-    applewood_pressure_plate(ModelType.manual, p -> new PressurePlateBlock(ModBlockSetTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_PRESSURE_PLATE), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    small_acacia_sapling(ModelType.customBlock, BlockLoot.def(), p -> new SmallSaplingBlock(() -> Blocks.ACACIA_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
+    small_birch_sapling(ModelType.customBlock, BlockLoot.def(), p -> new SmallSaplingBlock(() -> Blocks.BIRCH_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
+    small_oak_sapling(ModelType.customBlock, BlockLoot.def(), p -> new SmallSaplingBlock(() -> Blocks.OAK_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
+    small_dark_oak_sapling(ModelType.customBlock, BlockLoot.def(), p -> new SmallSaplingBlock(() -> Blocks.DARK_OAK_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
+    small_spruce_sapling(ModelType.customBlock, BlockLoot.def(), p -> new SmallSaplingBlock(() -> Blocks.SPRUCE_SAPLING, p), SmallSaplingBlock::defaultProps, item()),
+    brown_mushroom_grow_lamp(ModelType.bothCustom, BlockLoot.def(), BigMushroomBlock::new, () -> BigMushroomBlock.defaultProps().lightLevel(s -> 14).mapColor(MapColor.DIRT), item()),
+    ancient_camera(ModelType.bothCustom, BlockLoot.def(), CameraDisplayedBlock::new, CameraDisplayedBlock::defaultProps, item()),
+    candle_bottle(ModelType.bothCustom, BlockLoot.def(), CandleBottleBlock::new, CandleBottleBlock::defaultProps, item()),
+    clam(ModelType.customBlock, BlockLoot.def(), ClamBlock::new, ClamBlock::defaultProps, item()),
+    rope_horizontal(ModelType.bothCustom, BlockLoot.def(), RopeHorizontalBlock::new, AbstractRopeBlock::defaultProps),
+    rope_vertical(ModelType.bothCustom, BlockLoot.def(), RopeVerticalBlock::new, AbstractRopeBlock::defaultProps),
+    dead_lantern(ModelType.dataGen, BlockLoot.def(), LanternBlock::new, DefaultBlockProps::lantern, item()),
+    glowberry_lantern(ModelType.dataGen, BlockLoot.def(), LanternBlock::new, () -> DefaultBlockProps.lantern().lightLevel(s -> 15), item()),
+    glowsquid_ink_lantern(ModelType.dataGen, BlockLoot.def(), LanternBlock::new, () -> DefaultBlockProps.lantern().lightLevel(s -> 15), item()),
+    blue_anemone(ModelType.cross, BlockLoot.def(), AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.COLOR_BLUE), item()),
+    green_anemone(ModelType.cross, BlockLoot.def(), AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.COLOR_LIGHT_GREEN), item()),
+    red_anemone(ModelType.cross, BlockLoot.def(), AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.NETHER), item()),
+    pink_anemone(ModelType.cross, BlockLoot.def(), AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.COLOR_PINK), item()),
+    yellow_anemone(ModelType.cross, BlockLoot.def(), AnemoneBlock::new, () -> AnemoneBlock.defaultProps().mapColor(MapColor.GOLD), item()),
+    cobblestone_rock_pile(ModelType.customBlock, BlockLoot.def(), RockPileBlock::new, RockPileBlock::defaultProps, item()),
+    deepslate_rock_pile(ModelType.customBlock, BlockLoot.def(), RockPileBlock::new, RockPileBlock::defaultProps, item()),
+    dripstone_rock_pile(ModelType.customBlock, BlockLoot.def(), RockPileBlock::new, RockPileBlock::defaultProps, item()),
+    endstone_rock_pile(ModelType.customBlock, BlockLoot.def(), RockPileBlock::new, RockPileBlock::defaultProps, item()),
+    netherrack_rock_pile(ModelType.customBlock, BlockLoot.def(), RockPileBlock::new, RockPileBlock::defaultProps, item()),
+    algae(ModelType.bothCustom, BlockLoot.def(), AlgaeBlock::new, AlgaeBlock::defaultProps),
+    cave_root(ModelType.manual, BlockLoot.crop(() -> get("cave_root").get(), () -> ModItems.cave_root), p -> new MultiCropBlock(p, () -> ModItems.cave_root), ModCropBlock::defaultProps),
+    fire_pepper(ModelType.manual, BlockLoot.cropSeed(() -> get("fire_pepper").get(), () -> ModItems.fire_pepper, () -> ModItems.fire_pepper_seeds), p -> new MultiCropBlock(p, () -> ModItems.fire_pepper_seeds), ModCropBlock::defaultProps),
+    miners_lettuce(ModelType.manual, BlockLoot.crop(() -> get("miners_lettuce").get(), () -> ModItems.miners_lettuce), p -> new MultiCropBlock(p, () -> ModItems.miners_lettuce), ModCropBlock::defaultProps),
+    rice(ModelType.manual, BlockLoot.cropSeed(() -> get("rice").get(), () -> ModItems.rice, () -> ModItems.rice_seeds), p -> new MultiCropBlock(p, () -> ModItems.rice_seeds), ModCropBlock::defaultProps),
+    urn(ModelType.bothCustom, BlockLoot.def(), UrnBlock::new, UrnBlock::defaultProps, item()),
+    applewood_planks(ModelType.manual, BlockLoot.def(), Block::new, () -> copy(Blocks.OAK_PLANKS), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    applewood_log(ModelType.manual, BlockLoot.def(), RotatedPillarBlock::new, () -> copy(Blocks.OAK_LOG), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    applewood_wood(ModelType.manual, BlockLoot.def(), RotatedPillarBlock::new, () -> copy(Blocks.OAK_WOOD), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    applewood_slab(ModelType.manual, BlockLoot.def(), SlabBlock::new, () -> slab(applewood_planks.get()), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)),
+    applewood_stairs(ModelType.manual, BlockLoot.def(), stair(applewood_planks), () -> stairProps(applewood_planks.get()), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    stripped_applewood_log(ModelType.manual, BlockLoot.def(), RotatedPillarBlock::new, () -> copy(Blocks.STRIPPED_OAK_LOG), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    stripped_applewood_wood(ModelType.manual, BlockLoot.def(), RotatedPillarBlock::new, () -> copy(Blocks.STRIPPED_OAK_WOOD), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    applewood_button(ModelType.manual, BlockLoot.def(), p -> new ButtonBlock(ModBlockSetTypes.APPLEWOOD, 30, p), () -> copy(Blocks.OAK_BUTTON), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_EXTRA_SMALL)),
+    applewood_fence(ModelType.manual, BlockLoot.def(), FenceBlock::new, () -> copy(Blocks.OAK_FENCE), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    applewood_fence_gate(ModelType.manual, BlockLoot.def(), p -> new FenceGateBlock(ModWoodTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_FENCE_GATE), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    applewood_door(ModelType.manual, BlockLoot.def(), p -> new DoorBlock(ModBlockSetTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_DOOR), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)),
+    applewood_trapdoor(ModelType.manual, BlockLoot.def(), p -> new TrapDoorBlock(ModBlockSetTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_TRAPDOOR), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    applewood_pressure_plate(ModelType.manual, BlockLoot.def(), p -> new PressurePlateBlock(ModBlockSetTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_PRESSURE_PLATE), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
     ;
 
-    ModBlocks(ModelType model, Function<BlockBehaviour.Properties, Block> blockFun) {
-        this(model, blockFun, null, null);
+    ModBlocks(ModelType model, BlockLoot loot, Function<BlockBehaviour.Properties, Block> blockFun) {
+        this(model, loot, blockFun, null, null);
     }
 
-    ModBlocks(ModelType model, Function<BlockBehaviour.Properties, Block> blockFun, Supplier<BlockBehaviour.Properties> blockPropsSub) {
-        this(model, blockFun, blockPropsSub, null);
+    ModBlocks(ModelType model, BlockLoot loot, Function<BlockBehaviour.Properties, Block> blockFun, Supplier<BlockBehaviour.Properties> blockPropsSub) {
+        this(model, loot, blockFun, blockPropsSub, null);
     }
 
 
-    ModBlocks(ModelType model, Function<BlockBehaviour.Properties, Block> blockFun, Supplier<BlockBehaviour.Properties> blockPropsSub, Supplier<Item.Properties> itemPropsSub) {
-        if (itemPropsSub == null && !model.customItem()) {
-            throw new IllegalStateException("Cannot create a block that use item for data-gen without item properties");
-        }
+    ModBlocks(ModelType model, BlockLoot loot, Function<BlockBehaviour.Properties, Block> blockFun, Supplier<BlockBehaviour.Properties> blockPropsSub, Supplier<Item.Properties> itemPropsSub) {
         this.model = model;
         this.id = ValleyCraft.makeId(name());
+        this.loot = loot;
         this.blockFun = blockFun;
         this.blockPropsSub = blockPropsSub;
         this.itemPropsSub = itemPropsSub;
@@ -112,6 +115,7 @@ public enum ModBlocks implements IdProvider, ItemLike {
     private DeferredBlock<Block> block;
     private @Nullable DeferredItem<BlockItem> item;
     private final Identifier id;
+    private final BlockLoot loot;
     private final Function<BlockBehaviour.Properties, ? extends Block> blockFun;
     private final @Nullable Supplier<BlockBehaviour.Properties> blockPropsSub;
     private final @Nullable Supplier<Item.Properties> itemPropsSub;
@@ -160,6 +164,10 @@ public enum ModBlocks implements IdProvider, ItemLike {
 
     public boolean hasItem() {
         return asItem() != null;
+    }
+
+    public BlockLoot getLoot() {
+        return loot;
     }
 
     public ResourceKey<Block> getBlockRK() {
