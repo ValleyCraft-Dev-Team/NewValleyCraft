@@ -6,6 +6,8 @@ public enum ModelType {
     manual,
     /** Both block and item will use data-gen */
     dataGen,
+    /** Only item use data-gen */
+    dataGenItem,
     /** Block to use custom model and item use data-gen */
     customBlock,
     /** Item to use custom model and block use data-gen */
@@ -13,14 +15,15 @@ public enum ModelType {
     /** Both block and item will use custom model */
     bothCustom,
     cross,
-    fullCube;
+    fullCube,
+    lilyPad;
 
     public boolean autoGenBlock() {
-        return this != manual && !customBlock();
+        return this != manual && dataGenBlock();
     }
 
     public boolean autoGenItem() {
-        return this != manual && !customItem();
+        return this != manual && dataGenItem();
     }
 
     public boolean dataGenBlock() {
@@ -28,7 +31,7 @@ public enum ModelType {
     }
 
     public boolean dataGenItem() {
-        return !customItem();
+        return !customItem() || this == dataGenItem;
     }
 
     public boolean customBlock() {

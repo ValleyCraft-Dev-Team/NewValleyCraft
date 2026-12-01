@@ -7,6 +7,7 @@ import net.minecraft.util.RandomSource;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.*;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.SupportType;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.StateDefinition;
@@ -17,7 +18,7 @@ import net.minecraft.world.phys.shapes.Shapes;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.jspecify.annotations.Nullable;
 
-public class RopeVerticalBlock extends BlockWithWater implements RopeBlockExt {
+public class RopeVerticalBlock extends AbstractRopeBlock {
     
     public static final BooleanProperty KNOT = BooleanProperty.create("knot");
     
@@ -27,7 +28,35 @@ public class RopeVerticalBlock extends BlockWithWater implements RopeBlockExt {
     public RopeVerticalBlock(Properties props) {
         super(props);
     }
-    
+
+    @Override
+    public int tryCollectRope(Level level, BlockState state, BlockPos pos) {
+        var blockEnd = pos.mutable();
+
+        if (!(level.getBlockState(pos.below()).getBlock() instanceof RopeVerticalBlock) &&
+            (level.getBlockState(pos.above()).getBlock() instanceof RopeVerticalBlock)) {
+            for (int i = 0; i < PLACE_LENGTH; i++) {
+                blockEnd.move(Direction.UP);
+                var block = level.getBlockState(blockEnd);
+                if (!(block.getBlock() instanceof RopeVerticalBlock)) {
+                    level.setBlock(blockEnd.below(), Blocks.AIR.defaultBlockState(), UPDATE_ALL);
+                    return 1;
+                }
+            }
+        }
+
+        for (int i = 0; i < PLACE_LENGTH; i++) {
+            blockEnd.move(Direction.DOWN);
+            var block = level.getBlockState(blockEnd);
+            if (!(block.getBlock() instanceof RopeVerticalBlock)) {
+                level.setBlock(blockEnd.above(), Blocks.AIR.defaultBlockState(), UPDATE_ALL);
+                return 0;
+            }
+        }
+
+        return -1;
+    }
+
     @Override
     protected BlockState newDefaultState() {
         return super.newDefaultState().setValue(KNOT, false);

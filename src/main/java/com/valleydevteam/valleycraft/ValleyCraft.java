@@ -1,26 +1,23 @@
 package com.valleydevteam.valleycraft;
 
-import com.mojang.serialization.MapCodec;
 import com.valleydevteam.valleycraft.content.ModCreativeTabs;
 import com.valleydevteam.valleycraft.content.ModBlocks;
 import com.valleydevteam.valleycraft.content.ModItems;
 import com.valleydevteam.valleycraft.content.tag.ModBlockTags;
 import com.valleydevteam.valleycraft.content.tag.ModItemTags;
-import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
-import net.minecraft.server.packs.PackType;
-import net.minecraft.server.packs.repository.Pack;
-import net.minecraft.server.packs.repository.PackSource;
-import net.neoforged.neoforge.common.conditions.ICondition;
-import net.neoforged.neoforge.event.AddPackFindersEvent;
-import net.neoforged.neoforge.registries.NeoForgeRegistries;
+import net.minecraft.world.entity.EquipmentSlot;
+import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
+import net.minecraft.world.entity.monster.skeleton.Skeleton;
+import net.minecraft.world.item.Items;
+import net.neoforged.bus.api.Event;
+import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
 
 import net.minecraft.core.registries.Registries;
 import net.minecraft.world.item.CreativeModeTab;
-import net.minecraft.world.item.CreativeModeTabs;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.bus.api.SubscribeEvent;
 import net.neoforged.fml.common.Mod;
@@ -74,9 +71,6 @@ public class ValleyCraft {
         // Do not add this line if there are no @SubscribeEvent-annotated functions in this class, like onServerStarting() below.
         NeoForge.EVENT_BUS.register(this);
 
-        // Register the item to a creative tab
-        modEventBus.addListener(this::addCreative);
-
         // Register our mod's ModConfigSpec so that FML can create and load the config file for us
         modContainer.registerConfig(ModConfig.Type.LOCAL, Config.SPEC);
     }
@@ -84,13 +78,6 @@ public class ValleyCraft {
     private void commonSetup(FMLCommonSetupEvent event) {
         // Some common setup code
         LOGGER.info("HELLO FROM COMMON SETUP");
-    }
-
-    // Add the example block item to the building blocks tab
-    private void addCreative(BuildCreativeModeTabContentsEvent event) {
-//        if (event.getTabKey() == CreativeModeTabs.FOOD_AND_DRINKS) {
-//            event.accept(ModItems.apple_pie);
-//        }
     }
 
     // You can use SubscribeEvent and let the Event Bus discover methods to call
