@@ -45,6 +45,27 @@ public class ModLangProvider extends LanguageProvider {
         autoLang.put(ModBlocks.endstone_rock_pile.asItem(), "Endstone Rock");
         autoLang.put(ModBlocks.netherrack_rock_pile.asItem(), "Netherrack Rock");
 
+        autoLang.put(ModItems.transparent_lionfish.asItem(), "Translucent Bladefin");
+        autoLang.put(ModItems.cooked_transparent_lionfish.asItem(), "Cooked Translucent Bladefin");
+
+        autoLang.put(ModItems.cutlass.asItem(), "Ancient Ruined Cutlass");
+        autoLang.put(ModItems.cutlass_restored.asItem(), "Ancient Restored Cutlass");
+        autoLang.put(ModItems.cutlass_enhanced.asItem(), "Netherite Cutlass");
+        autoLang.put(ModItems.dog_biscuit.asItem(), "Wolf Biscuit");
+        autoLang.put(ModItems.cured_fish.asItem(), "Salt-Cured Fish");
+        autoLang.put(ModItems.cured_flesh.asItem(), "Salt-Cured Meat");
+        autoLang.put(ModItems.coral_knife_blue.asItem(), "Blue Coral-Scouring Knife");
+        autoLang.put(ModItems.coral_knife_orange.asItem(), "Orange Coral-Scouring Knife");
+        autoLang.put(ModItems.cattails.asItem(), "Reeds");
+        autoLang.put(ModItems.belt.asItem(), "Pouch Belt");
+        autoLang.put(ModItems.bow_leveled.asItem(), "Intricate Compound Bow");
+        autoLang.put(ModItems.bow_shortbow.asItem(), "Shortbow");
+        autoLang.put(ModItems.agitator.asItem(), "Fluid Agitator");
+        autoLang.put(ModItems.dragonblossom_soup.asItem(), "Dragonbloom Soup");
+        autoLang.put(ModItems.fairy_bottle.asItem(), "Bottle o' Fairy");
+        autoLang.put(ModItems.horse_shoes.asItem(), "Horseshoes");
+        autoLang.put(ModItems.disc_ancient_loop.asItem(), "Music Disc");
+
         autoLang.addAll();
 
         add("itemGroup.valleycraft", "ValleyCraft Tab");
