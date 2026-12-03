@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "valleycraft:item/cooked_transparent_lionfish"
+    "layer0": "valleycraft:item/shortbow"
   }
 }

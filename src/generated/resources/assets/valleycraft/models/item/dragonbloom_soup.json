@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "valleycraft:item/belt"
+    "layer0": "valleycraft:item/dragonbloom_soup"
   }
 }

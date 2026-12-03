@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "valleycraft:item/cured_flesh"
+    "layer0": "valleycraft:item/reeds"
   }
 }

@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "valleycraft:item/cutlass_enhanced"
+    "layer0": "valleycraft:item/intricate_compound_bow"
   }
 }

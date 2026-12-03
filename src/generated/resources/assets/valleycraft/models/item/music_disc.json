@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "valleycraft:item/transparent_lionfish"
+    "layer0": "valleycraft:item/music_disc"
   }
 }

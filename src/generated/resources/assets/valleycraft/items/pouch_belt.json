@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "valleycraft:item/cutlass_restored"
+    "model": "valleycraft:item/pouch_belt"
   }
 }
