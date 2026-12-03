@@ -20,6 +20,10 @@ public record BlockLoot(Type type, Supplier<?>... args) {
         return new BlockLoot(Type.def);
     }
 
+    public static BlockLoot manual() {
+        return new BlockLoot(Type.manual);
+    }
+
     public static BlockLoot crop(BlockSupplier block, ItemSupplier drop) {
         return new BlockLoot(Type.crop, block, drop);
     }
@@ -44,6 +48,7 @@ public record BlockLoot(Type type, Supplier<?>... args) {
         def,
         noLoot,
         self,
+        manual,
         crop,
         cropSeed
     }

@@ -5,13 +5,11 @@ import com.valleydevteam.valleycraft.content.ModBlocks;
 import com.valleydevteam.valleycraft.content.ModItems;
 import com.valleydevteam.valleycraft.content.tag.ModBlockTags;
 import com.valleydevteam.valleycraft.content.tag.ModItemTags;
+import com.valleydevteam.valleycraft.content.worldgen.ModFeatures;
+import com.valleydevteam.valleycraft.content.worldgen.ModTreeGrowers;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.EquipmentSlot;
-import net.minecraft.world.entity.monster.skeleton.AbstractSkeleton;
-import net.minecraft.world.entity.monster.skeleton.Skeleton;
-import net.minecraft.world.item.Items;
-import net.neoforged.bus.api.Event;
-import net.neoforged.neoforge.event.entity.living.MobSpawnEvent;
+import net.minecraft.world.level.levelgen.feature.Feature;
+import net.minecraft.world.level.levelgen.placement.PlacedFeature;
 import org.slf4j.Logger;
 
 import com.mojang.logging.LogUtils;
@@ -25,7 +23,6 @@ import net.neoforged.fml.config.ModConfig;
 import net.neoforged.fml.ModContainer;
 import net.neoforged.fml.event.lifecycle.FMLCommonSetupEvent;
 import net.neoforged.neoforge.common.NeoForge;
-import net.neoforged.neoforge.event.BuildCreativeModeTabContentsEvent;
 import net.neoforged.neoforge.event.server.ServerStartingEvent;
 import net.neoforged.neoforge.registries.DeferredRegister;
 
@@ -43,12 +40,16 @@ public class ValleyCraft {
     public static final DeferredRegister.Items ITEMS = DeferredRegister.createItems(MOD_ID);
     // Create a Deferred Register to hold CreativeModeTabs which will all be registered under the "valleycraft" namespace
     public static final DeferredRegister<CreativeModeTab> CREATIVE_MODE_TABS = DeferredRegister.create(Registries.CREATIVE_MODE_TAB, MOD_ID);
+    public static final DeferredRegister<Feature> FEATURES = DeferredRegister.create(Registries.FEATURE, MOD_ID);
+    public static final DeferredRegister<PlacedFeature> PLACED_FEATURES = DeferredRegister.create(Registries.PLACED_FEATURE, MOD_ID);
 
     static {
         Config.init();
         ModBlockTags.init();
         ModItemTags.init();
         ModBlocks.init(BLOCKS, ITEMS);
+        ModFeatures.init();
+        ModTreeGrowers.init();
         ModItems.init(ITEMS);
         ModCreativeTabs.init(CREATIVE_MODE_TABS);
     }

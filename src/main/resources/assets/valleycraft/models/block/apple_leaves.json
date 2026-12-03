@@ -1,5 +1,6 @@
 {
 	"credit": "Made with Blockbench",
+	"parent": "block/block",
 	"textures": {
 		"apples": "valleycraft:block/apple_block",
 		"particle": "block/oak_leaves"

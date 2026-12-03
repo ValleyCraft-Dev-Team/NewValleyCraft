@@ -37,7 +37,7 @@
                   }
                 ]
               },
-              "name": "minecraft:spruce_sapling"
+              "name": "valleycraft:apple_tree_sapling"
             }
           ]
         }
@@ -105,7 +105,7 @@
             "type": "minecraft:match_block",
             "blocks": "valleycraft:apple_leaves",
             "state": {
-              "berries": "true"
+              "apple": "true"
             }
           }
         ]
@@ -113,6 +113,14 @@
       "entries": [
         {
           "type": "minecraft:item",
+          "modifier": {
+            "type": "minecraft:set_count",
+            "count": {
+              "type": "minecraft:uniform",
+              "max": 2,
+              "min": 1
+            }
+          },
           "name": "minecraft:apple"
         }
       ],

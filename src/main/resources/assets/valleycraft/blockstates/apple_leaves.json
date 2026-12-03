@@ -1,0 +1,10 @@
+{
+  "variants": {
+    "apple=true": {
+      "model": "valleycraft:block/apple_leaves"
+    },
+    "apple=false": {
+      "model": "minecraft:block/oak_leaves"
+    }
+  }
+}
