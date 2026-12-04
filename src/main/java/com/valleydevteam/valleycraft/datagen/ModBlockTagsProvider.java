@@ -61,6 +61,9 @@ public class ModBlockTagsProvider extends BlockTagsProvider {
             if (name.endsWith("_log")) {
                 tag(BlockTags.LOGS).add(block.getBlockRK());
             }
+            if (name.endsWith("_leaves")) {
+                tag(BlockTags.LEAVES).add(block.getBlockRK());
+            }
             if (block.get() instanceof LanternBlock) {
                 tag(BlockTags.LANTERNS).add(block.getBlockRK());
             }

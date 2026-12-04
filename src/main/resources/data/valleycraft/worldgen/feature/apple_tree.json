@@ -1,0 +1,55 @@
+{
+  "type": "minecraft:tree",
+  "trunk_provider": {
+    "type": "minecraft:simple",
+    "state": {
+      "id": "valleycraft:applewood_log"
+    }
+  },
+  "trunk_placer": {
+    "type": "minecraft:straight_trunk_placer",
+    "base_height": 5,
+    "height_rand_a": 1,
+    "height_rand_b": 0
+  },
+  "foliage_provider": {
+    "type": "minecraft:weighted",
+    "entries": [
+      {
+        "data": {
+          "id": "valleycraft:apple_leaves",
+          "properties": {
+            "apple": "true"
+          }
+        },
+        "weight": 1
+      },
+      {
+        "data": {
+          "id": "valleycraft:apple_leaves",
+          "properties": {
+            "apple": "false"
+          }
+        },
+        "weight": 8
+      }
+    ]
+  },
+  "foliage_placer": {
+    "type": "minecraft:blob_foliage_placer",
+    "radius": 2,
+    "offset": 0,
+    "height": 3
+  },
+  "minimum_size": {
+    "type": "minecraft:two_layers_feature_size"
+  },
+  "decorators": [],
+  "ignore_vines": true,
+  "below_trunk_provider": {
+    "type": "minecraft:simple",
+    "state": {
+      "id": "minecraft:dirt"
+    }
+  }
+}

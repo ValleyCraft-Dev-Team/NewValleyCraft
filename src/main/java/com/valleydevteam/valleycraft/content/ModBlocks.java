@@ -2,6 +2,7 @@ package com.valleydevteam.valleycraft.content;
 
 import com.valleydevteam.valleycraft.ValleyCraft;
 import com.valleydevteam.valleycraft.content.block.*;
+import com.valleydevteam.valleycraft.content.worldgen.ModTreeGrowers;
 import com.valleydevteam.valleycraft.util.IdProvider;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
@@ -12,6 +13,7 @@ import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ItemLike;
 import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.storage.loot.providers.number.ints.ContextIntProviders;
 import net.neoforged.neoforge.registries.DeferredBlock;
@@ -57,7 +59,9 @@ public enum ModBlocks implements IdProvider, ItemLike {
     miners_lettuce(ModelType.manual, BlockLoot.crop(() -> get("miners_lettuce").get(), () -> ModItems.miners_lettuce), p -> new MultiCropBlock(p, () -> ModItems.miners_lettuce), ModCropBlock::defaultProps),
     rice(ModelType.manual, BlockLoot.cropSeed(() -> get("rice").get(), () -> ModItems.rice, () -> ModItems.rice_seeds), p -> new MultiCropBlock(p, () -> ModItems.rice_seeds), ModCropBlock::defaultProps),
     urn(ModelType.bothCustom, BlockLoot.def(), UrnBlock::new, UrnBlock::defaultProps, item()),
+    apple_leaves(ModelType.bothCustom, BlockLoot.manual(), AppleLeavesBlock::new, () -> leavesProps(SoundType.GRASS), item()),
     applewood_planks(ModelType.manual, BlockLoot.def(), Block::new, () -> copy(Blocks.OAK_PLANKS), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    apple_tree_sapling(ModelType.cross, BlockLoot.def(), p -> new SaplingBlock(ModTreeGrowers.apple_tree_grower, p), MoreBlocks::saplingProps, item()),
     applewood_log(ModelType.manual, BlockLoot.def(), RotatedPillarBlock::new, () -> copy(Blocks.OAK_LOG), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
     applewood_wood(ModelType.manual, BlockLoot.def(), RotatedPillarBlock::new, () -> copy(Blocks.OAK_WOOD), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
     applewood_slab(ModelType.manual, BlockLoot.def(), SlabBlock::new, () -> slab(applewood_planks.get()), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_SLABS)),
@@ -142,8 +146,12 @@ public enum ModBlocks implements IdProvider, ItemLike {
         return block.asItem();
     }
 
-    public ItemStack getDefaultStack() {
+    public ItemStack defaultStack() {
         return asItem().getDefaultInstance();
+    }
+
+    public BlockState defaultState() {
+        return get().defaultBlockState();
     }
 
     public boolean blockAutoGen() {

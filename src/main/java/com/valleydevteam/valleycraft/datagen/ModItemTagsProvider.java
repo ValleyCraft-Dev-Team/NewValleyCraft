@@ -48,6 +48,9 @@ public class ModItemTagsProvider extends ItemTagsProvider {
             if (name.endsWith("_wood")) {
                 tag(Tags.BlockItems.NATURAL_WOODS.item()).add(block.getItemRK());
             }
+            if (name.endsWith("_leaves")) {
+                tag(ItemTags.LEAVES).add(block.getItemRK());
+            }
             if (block.get() instanceof AnemoneBlock) {
                 tag(ModItemTags.anemone.get()).add(block.getItemRK());
             }

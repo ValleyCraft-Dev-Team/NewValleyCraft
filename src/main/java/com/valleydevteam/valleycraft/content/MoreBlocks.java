@@ -1,10 +1,14 @@
 package com.valleydevteam.valleycraft.content;
 
+import net.minecraft.core.BlockPos;
+import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.item.Item;
-import net.minecraft.world.level.block.Block;
-import net.minecraft.world.level.block.SlabBlock;
-import net.minecraft.world.level.block.StairBlock;
+import net.minecraft.world.level.BlockGetter;
+import net.minecraft.world.level.block.*;
 import net.minecraft.world.level.block.state.BlockBehaviour;
+import net.minecraft.world.level.block.state.BlockState;
+import net.minecraft.world.level.material.MapColor;
+import net.minecraft.world.level.material.PushReaction;
 import net.minecraft.world.phys.AABB;
 
 import java.util.function.Function;
@@ -51,5 +55,32 @@ interface MoreBlocks {
 
     static BlockBehaviour.Properties slab(Block base) {
         return BlockBehaviour.Properties.ofFullCopy(base).isViewBlocking(NEAR_PLANE_INTERSECTS_OUTLINE);
+    }
+
+    static BlockBehaviour.Properties leavesProps(SoundType soundType) {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .strength(0.2F)
+                .randomTicks()
+                .sound(soundType)
+                .noOcclusion()
+                .isValidSpawn(Blocks::ocelotOrParrot)
+                .isSuffocating(MoreBlocks::never)
+                .ignitedByLava()
+                .pushReaction(PushReaction.POPPED)
+                .isRedstoneConductor(MoreBlocks::never);
+    }
+
+    static BlockBehaviour.Properties saplingProps() {
+        return BlockBehaviour.Properties.of()
+                .mapColor(MapColor.PLANT)
+                .noCollision()
+                .randomTicks()
+                .instabreak()
+                .sound(SoundType.GRASS)
+                .pushReaction(PushReaction.POPPED);
+    }
+    static boolean never(BlockState state, BlockGetter blockGetter, BlockPos blockPos) {
+        return false;
     }
 }
