@@ -1,0 +1,16 @@
+{
+  "variants": {
+    "axis=x": {
+      "model": "valleycraft:block/lesser_divine_oak_log",
+      "x": 90,
+      "y": 90
+    },
+    "axis=y": {
+      "model": "valleycraft:block/lesser_divine_oak_log"
+    },
+    "axis=z": {
+      "model": "valleycraft:block/lesser_divine_oak_log",
+      "x": 90
+    }
+  }
+}

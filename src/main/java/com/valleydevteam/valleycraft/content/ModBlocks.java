@@ -74,6 +74,8 @@ public enum ModBlocks implements IdProvider, ItemLike {
     applewood_door(ModelType.manual, BlockLoot.def(), p -> new DoorBlock(ModBlockSetTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_DOOR), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_ITEMS_LARGE)),
     applewood_trapdoor(ModelType.manual, BlockLoot.def(), p -> new TrapDoorBlock(ModBlockSetTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_TRAPDOOR), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
     applewood_pressure_plate(ModelType.manual, BlockLoot.def(), p -> new PressurePlateBlock(ModBlockSetTypes.APPLEWOOD, p), () -> copy(Blocks.OAK_PRESSURE_PLATE), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    lesser_divine_oak_log(ModelType.bothCustom, BlockLoot.def(), RotatedPillarBlock::new, () -> copy(Blocks.OAK_LOG), () -> itemProps().cookingFuel(ContextIntProviders.COOKING_TIME_WOOD_BLOCKS)),
+    depleted_conduit(ModelType.bothCustom, BlockLoot.def(), DepletedConduitBlock::new, DepletedConduitBlock::defaultProps, item())
     ;
 
     ModBlocks(ModelType model, BlockLoot loot, Function<BlockBehaviour.Properties, Block> blockFun) {
