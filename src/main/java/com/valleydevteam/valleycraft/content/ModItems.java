@@ -317,6 +317,7 @@ public enum ModItems implements IdProvider, ItemLike {
     rough_diamond,
     rough_emerald,
     runecalling_tome,
+    sap,
     salmon_pie_dough,
     salt_crystals,
     saltpeter,
@@ -366,30 +367,7 @@ public enum ModItems implements IdProvider, ItemLike {
     wood_dowel,
     wooden_knife,
     wooden_sickle,
-    wooden_staff(true),
-    sap,
-    lumber_axe,
-    ancient_copper_can,
-    copper_thigh_guards,
-    copper_breastplate,
-    pet_soul,
-    poplar_catkin,
-    iron_coin,
-    golden_coin,
-    copper_coin,
-    grass_seeds,
-    shroomleather_tunic,
-    shroomleather_workwear,
-    shroomleather_dress,
-    diamond_breastplate,
-    diamond_thigh_guards,
-    golden_breastplate,
-    golden_thigh_guards,
-    iron_breastplate,
-    iron_thigh_guards,
-    netherite_breastplate,
-    netherite_thigh_guards
-    ;
+    wooden_staff(true);
 
     private static final HashMap<String, DeferredItem<Item>> itemMap = new HashMap<>();
 
